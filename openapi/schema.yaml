@@ -83439,10 +83439,16 @@ components:
                 - properties:
                     enabled:
                         $ref: '#/components/schemas/zones_ssl_recommender_enabled'
+                  additionalProperties: false
+                  required:
+                    - enabled
                   type: object
                 - properties:
                     value:
                         $ref: '#/components/schemas/zones_setting_value'
+                  additionalProperties: false
+                  required:
+                    - value
                   type: object
     securitySchemes:
         api_email:
