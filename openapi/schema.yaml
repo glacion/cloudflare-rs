@@ -72090,11 +72090,6 @@ components:
                                             - gte
                                             - lt
                                             - lte
-                                            - DOES_NOT_INCLUDE
-                                            - MATCH_REGEX
-                                            - DOES_NOT_EXIST
-                                            - NOT_IN
-                                            - STARTS_WITH
                                         type: string
                                     type:
                                         enum:
@@ -222581,11 +222576,6 @@ paths:
                                                     - gte
                                                     - lt
                                                     - lte
-                                                    - DOES_NOT_INCLUDE
-                                                    - MATCH_REGEX
-                                                    - DOES_NOT_EXIST
-                                                    - NOT_IN
-                                                    - STARTS_WITH
                                                 type: string
                                             type:
                                                 enum:
@@ -222909,11 +222899,6 @@ paths:
                                                             - gte
                                                             - lt
                                                             - lte
-                                                            - DOES_NOT_INCLUDE
-                                                            - MATCH_REGEX
-                                                            - DOES_NOT_EXIST
-                                                            - NOT_IN
-                                                            - STARTS_WITH
                                                         type: string
                                                     type:
                                                         enum:
@@ -223247,11 +223232,6 @@ paths:
                                                     - gte
                                                     - lt
                                                     - lte
-                                                    - DOES_NOT_INCLUDE
-                                                    - MATCH_REGEX
-                                                    - DOES_NOT_EXIST
-                                                    - NOT_IN
-                                                    - STARTS_WITH
                                                 type: string
                                             type:
                                                 enum:
