@@ -72041,45 +72041,7 @@ components:
                                             - boolean
                                         type: string
                                     operator:
-                                        enum:
-                                            - uniq
-                                            - count
-                                            - max
-                                            - min
-                                            - sum
-                                            - avg
-                                            - median
-                                            - p001
-                                            - p01
-                                            - p05
-                                            - p10
-                                            - p25
-                                            - p75
-                                            - p90
-                                            - p95
-                                            - p99
-                                            - p999
-                                            - stddev
-                                            - variance
-                                            - COUNT_DISTINCT
-                                            - COUNT
-                                            - MAX
-                                            - MIN
-                                            - SUM
-                                            - AVG
-                                            - MEDIAN
-                                            - P001
-                                            - P01
-                                            - P05
-                                            - P10
-                                            - P25
-                                            - P75
-                                            - P90
-                                            - P95
-                                            - P99
-                                            - P999
-                                            - STDDEV
-                                            - VARIANCE
+                                        pattern: (?i)^(uniq|count|count_distinct|max|min|sum|avg|median|p001|p01|p05|p10|p25|p75|p90|p95|p99|p999|stddev|variance)$
                                         type: string
                                 required:
                                     - operator
@@ -222968,45 +222930,7 @@ paths:
                                                             - boolean
                                                         type: string
                                                     operator:
-                                                        enum:
-                                                            - uniq
-                                                            - count
-                                                            - max
-                                                            - min
-                                                            - sum
-                                                            - avg
-                                                            - median
-                                                            - p001
-                                                            - p01
-                                                            - p05
-                                                            - p10
-                                                            - p25
-                                                            - p75
-                                                            - p90
-                                                            - p95
-                                                            - p99
-                                                            - p999
-                                                            - stddev
-                                                            - variance
-                                                            - COUNT_DISTINCT
-                                                            - COUNT
-                                                            - MAX
-                                                            - MIN
-                                                            - SUM
-                                                            - AVG
-                                                            - MEDIAN
-                                                            - P001
-                                                            - P01
-                                                            - P05
-                                                            - P10
-                                                            - P25
-                                                            - P75
-                                                            - P90
-                                                            - P95
-                                                            - P99
-                                                            - P999
-                                                            - STDDEV
-                                                            - VARIANCE
+                                                        pattern: (?i)^(uniq|count|count_distinct|max|min|sum|avg|median|p001|p01|p05|p10|p25|p75|p90|p95|p99|p999|stddev|variance)$
                                                         type: string
                                                 required:
                                                     - operator
