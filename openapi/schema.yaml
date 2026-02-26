@@ -14949,11 +14949,7 @@ components:
             type: string
             x-auditable: true
         api-shield_schemas-uuid:
-            allOf:
-                - minLength: 36
-                  type: string
-                  x-auditable: true
-                - $ref: '#/components/schemas/api-shield_uuid'
+            $ref: '#/components/schemas/api-shield_uuid'
         api-shield_selector:
             description: |
                 Select operations covered by this rule.
