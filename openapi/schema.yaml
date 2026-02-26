@@ -30955,6 +30955,7 @@ components:
                 - managed_challenge
             example: js_challenge
             maxLength: 12
+            type: string
         firewall_components-schemas-paused:
             description: When true, indicates that the firewall rule is currently paused.
             example: false
