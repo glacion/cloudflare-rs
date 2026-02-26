@@ -83443,7 +83443,6 @@ components:
             additionalProperties: false
             properties:
                 enabled:
-                    default: false
                     description: ssl-recommender enrollment setting.
                     type: boolean
                 value:
