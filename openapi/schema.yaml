@@ -137406,6 +137406,7 @@ paths:
                 - DDoS Botnet Feed Write
     /accounts/{account_id}/brand-protection/alerts:
         get:
+            operationId: getAccountsAccountIdBrandProtectionAlerts
             description: Return all alerts on submitted domains
             responses:
                 default:
@@ -137426,6 +137427,7 @@ paths:
                 minLength: 1
                 type: string
         patch:
+            operationId: patchAccountsAccountIdBrandProtectionAlerts
             description: Return a success message after updating alerts on submitted domains by ID
             responses:
                 default:
@@ -137446,6 +137448,7 @@ paths:
                 minLength: 1
                 type: string
         patch:
+            operationId: patchAccountsAccountIdBrandProtectionAlertsClear
             description: Return a success message after updating verification statuses of tracked URLs to awaiting by ID
             responses:
                 default:
@@ -137466,6 +137469,7 @@ paths:
                 minLength: 1
                 type: string
         patch:
+            operationId: patchAccountsAccountIdBrandProtectionAlertsRefute
             description: Return a success message after updating verification statuses of tracked URLs to disproven by ID
             responses:
                 default:
@@ -137486,6 +137490,7 @@ paths:
                 minLength: 1
                 type: string
         patch:
+            operationId: patchAccountsAccountIdBrandProtectionAlertsVerify
             description: Return a success message after updating verification statuses of tracked URLs to confirmed by ID
             responses:
                 default:
@@ -137499,6 +137504,7 @@ paths:
                 - Intel Write
     /accounts/{account_id}/brand-protection/brands:
         delete:
+            operationId: deleteAccountsAccountIdBrandProtectionBrands
             description: Return a success message after deleting brands by ID
             responses:
                 default:
@@ -137511,6 +137517,7 @@ paths:
             x-api-token-group:
                 - Intel Write
         get:
+            operationId: getAccountsAccountIdBrandProtectionBrands
             description: Return all brands
             responses:
                 default:
@@ -137531,6 +137538,7 @@ paths:
                 minLength: 1
                 type: string
         post:
+            operationId: postAccountsAccountIdBrandProtectionBrands
             description: Return new brands
             responses:
                 default:
@@ -137544,6 +137552,7 @@ paths:
                 - Intel Write
     /accounts/{account_id}/brand-protection/brands/patterns:
         delete:
+            operationId: deleteAccountsAccountIdBrandProtectionBrandsPatterns
             description: Return a success message after deleting patterns for brands by ID
             responses:
                 default:
@@ -137556,6 +137565,7 @@ paths:
             x-api-token-group:
                 - Intel Write
         get:
+            operationId: getAccountsAccountIdBrandProtectionBrandsPatterns
             description: Return patterns for brands based on ID
             responses:
                 default:
@@ -137576,6 +137586,7 @@ paths:
                 minLength: 1
                 type: string
         post:
+            operationId: postAccountsAccountIdBrandProtectionBrandsPatterns
             description: Return a success message after creating new patterns for brands by ID
             responses:
                 default:
@@ -137596,6 +137607,7 @@ paths:
                 minLength: 1
                 type: string
         patch:
+            operationId: patchAccountsAccountIdBrandProtectionClear
             description: Return a success message after updating verification statuses of submitted URLs to awaiting by ID
             responses:
                 default:
@@ -137609,6 +137621,7 @@ paths:
                 - Intel Write
     /accounts/{account_id}/brand-protection/domain-info:
         get:
+            operationId: getAccountsAccountIdBrandProtectionDomainInfo
             description: Return submitted domains based on ID
             responses:
                 default:
@@ -137630,6 +137643,7 @@ paths:
                 type: string
     /accounts/{account_id}/brand-protection/logo-matches:
         get:
+            operationId: getAccountsAccountIdBrandProtectionLogoMatches
             description: Return matches for logo queries based on ID
             parameters:
                 - explode: true
@@ -137676,6 +137690,7 @@ paths:
                 type: string
     /accounts/{account_id}/brand-protection/logo-matches/download:
         get:
+            operationId: getAccountsAccountIdBrandProtectionLogoMatchesDownload
             description: Return matches as CSV for logo queries based on ID
             parameters:
                 - explode: true
@@ -137722,6 +137737,7 @@ paths:
                 type: string
     /accounts/{account_id}/brand-protection/logos:
         get:
+            operationId: getAccountsAccountIdBrandProtectionLogos
             description: Return all saved logo queries
             responses:
                 default:
@@ -137742,6 +137758,7 @@ paths:
                 minLength: 1
                 type: string
         post:
+            operationId: postAccountsAccountIdBrandProtectionLogos
             description: Return new saved logo queries created from image files
             parameters:
                 - in: query
@@ -137782,6 +137799,7 @@ paths:
                 - Intel Write
     /accounts/{account_id}/brand-protection/logos/{logo_id}:
         delete:
+            operationId: deleteAccountsAccountIdBrandProtectionLogosLogoId
             description: Return a success message after deleting saved logo queries by ID
             responses:
                 "204":
@@ -137796,6 +137814,7 @@ paths:
             x-api-token-group:
                 - Intel Write
         get:
+            operationId: getAccountsAccountIdBrandProtectionLogosLogoId
             description: Return saved logo queries based on ID
             responses:
                 default:
@@ -137823,6 +137842,7 @@ paths:
                 type: string
     /accounts/{account_id}/brand-protection/matches:
         get:
+            operationId: getAccountsAccountIdBrandProtectionMatches
             description: Return matches for string queries based on ID
             parameters:
                 - in: query
@@ -137869,6 +137889,7 @@ paths:
                 type: string
     /accounts/{account_id}/brand-protection/matches/download:
         get:
+            operationId: getAccountsAccountIdBrandProtectionMatchesDownload
             description: Return matches as CSV for string queries based on ID
             parameters:
                 - in: query
@@ -137915,6 +137936,7 @@ paths:
                 type: string
     /accounts/{account_id}/brand-protection/queries:
         delete:
+            operationId: deleteAccountsAccountIdBrandProtectionQueries
             description: Return a success message after deleting saved string queries by ID
             parameters:
                 - in: query
@@ -137944,6 +137966,7 @@ paths:
             x-api-token-group:
                 - Intel Write
         get:
+            operationId: getAccountsAccountIdBrandProtectionQueries
             description: Return string queries based on ID
             responses:
                 default:
@@ -137964,6 +137987,7 @@ paths:
                 minLength: 1
                 type: string
         patch:
+            operationId: patchAccountsAccountIdBrandProtectionQueries
             description: Return a success message after updating saved string queries by ID
             responses:
                 default:
@@ -137976,6 +138000,7 @@ paths:
             x-api-token-group:
                 - Intel Write
         post:
+            operationId: postAccountsAccountIdBrandProtectionQueries
             description: Return a success message after creating new saved string queries
             parameters:
                 - in: query
@@ -138019,6 +138044,7 @@ paths:
                 minLength: 1
                 type: string
         post:
+            operationId: postAccountsAccountIdBrandProtectionQueriesBulk
             description: Return a success message after creating new saved string queries in bulk
             requestBody:
                 content:
@@ -138042,6 +138068,7 @@ paths:
                 - Intel Write
     /accounts/{account_id}/brand-protection/recent-submissions:
         get:
+            operationId: getAccountsAccountIdBrandProtectionRecentSubmissions
             description: Return recent URL submissions
             responses:
                 default:
@@ -138070,6 +138097,7 @@ paths:
                 minLength: 1
                 type: string
         patch:
+            operationId: patchAccountsAccountIdBrandProtectionRefute
             description: Return a success message after updating verification statuses of submitted URLs to disproven by ID
             responses:
                 default:
@@ -138090,6 +138118,7 @@ paths:
                 minLength: 1
                 type: string
         post:
+            operationId: postAccountsAccountIdBrandProtectionScanLogo
             description: Return new logo queries created from image files
             responses:
                 default:
@@ -138110,6 +138139,7 @@ paths:
                 minLength: 1
                 type: string
         post:
+            operationId: postAccountsAccountIdBrandProtectionScanPage
             description: Return new logo queries created from URLs
             responses:
                 default:
@@ -138130,6 +138160,7 @@ paths:
                 minLength: 1
                 type: string
         post:
+            operationId: postAccountsAccountIdBrandProtectionSearch
             description: Return new string queries
             responses:
                 default:
@@ -138143,6 +138174,7 @@ paths:
                 - Intel Write
     /accounts/{account_id}/brand-protection/submission-info:
         get:
+            operationId: getAccountsAccountIdBrandProtectionSubmissionInfo
             description: Return URL submissions based on ID
             responses:
                 default:
@@ -138171,6 +138203,7 @@ paths:
                 minLength: 1
                 type: string
         post:
+            operationId: postAccountsAccountIdBrandProtectionSubmit
             description: Return new URL submissions
             responses:
                 "201":
@@ -138190,6 +138223,7 @@ paths:
                 - Intel Write
     /accounts/{account_id}/brand-protection/total-queries:
         get:
+            operationId: getAccountsAccountIdBrandProtectionTotalQueries
             description: Return the total number of saved string queries
             responses:
                 default:
@@ -138211,6 +138245,7 @@ paths:
                 type: string
     /accounts/{account_id}/brand-protection/tracked-domains:
         get:
+            operationId: getAccountsAccountIdBrandProtectionTrackedDomains
             description: Return submitted domains based on pattern
             responses:
                 default:
@@ -138232,6 +138267,7 @@ paths:
                 type: string
     /accounts/{account_id}/brand-protection/url-info:
         get:
+            operationId: getAccountsAccountIdBrandProtectionUrlInfo
             description: Return submitted URLs based on ID
             responses:
                 "200":
@@ -138266,6 +138302,7 @@ paths:
                 minLength: 1
                 type: string
         patch:
+            operationId: patchAccountsAccountIdBrandProtectionVerify
             description: Return a success message after updating verification statuses of submitted URLs to confirmed by ID
             responses:
                 default:
@@ -200334,6 +200371,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/realtimekit_app_id'
         post:
+            operationId: postAccountsAccountIdRealtimeKitAppIdLivestreams
             description: Creates a livestream for the given App ID and returns ingest server, stream key, and playback URL. You can pass custom input to the ingest server and stream key, and freely distribute the content using the playback URL on any player that supports HLS/LHLS.
             requestBody:
                 content:
@@ -224964,6 +225002,7 @@ paths:
                 - Workers Scripts Write
     /accounts/{account_id}/workers/scripts/{script_name}/tails:
         get:
+            operationId: getAccountsAccountIdWorkersScriptsScriptNameTails
             description: Get list of tails currently deployed on a Worker.
             parameters:
                 - in: path
@@ -231759,6 +231798,7 @@ paths:
                 pro: true
     /internal/submit:
         post:
+            operationId: postInternalSubmit
             responses:
                 default:
                     $ref: '#/components/responses/brand-protection-api_DEFAULT_ERROR'
@@ -231811,6 +231851,7 @@ paths:
                 - Cloudflare IPs
     /live:
         get:
+            operationId: getLive
             description: Return a success message after running liveness checks
             responses:
                 default:
@@ -325279,6 +325320,7 @@ paths:
             x-stainless-deprecation-message: Use [Radar Bots API](https://developers.cloudflare.com/api/resources/radar/subresources/bots/) instead.
     /ready:
         get:
+            operationId: getReady
             description: Return a success message after running readiness checks
             responses:
                 default:
@@ -325290,6 +325332,7 @@ paths:
                 - brand_protection
     /signed-url:
         get:
+            operationId: getSignedUrl
             responses:
                 default:
                     $ref: '#/components/responses/brand-protection-api_DEFAULT_ERROR'
