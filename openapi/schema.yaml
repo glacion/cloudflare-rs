@@ -19340,7 +19340,7 @@ components:
                                 max_bytes:
                                     default: 100000000
                                     description: Specifies rough maximum size of files.
-                                    maximum: 1e+08
+                                    maximum: 100000000
                                     minimum: 1000
                                     type: integer
                                 max_duration_s:
@@ -19352,7 +19352,7 @@ components:
                                 max_rows:
                                     default: 10000000
                                     description: Specifies rough maximum number of rows per file.
-                                    maximum: 1e+07
+                                    maximum: 10000000
                                     minimum: 100
                                     type: integer
                             required:
@@ -27204,7 +27204,6 @@ components:
                 - enum:
                     - 1
                   type: number
-            default: 1
             description: Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
             example: 3600
             type: number
@@ -27642,7 +27641,6 @@ components:
             type: number
             x-auditable: true
         dns-settings_order:
-            default: type
             description: Field to order DNS views by.
             enum:
                 - name
@@ -91834,7 +91832,7 @@ paths:
                                                     type: boolean
                                                     x-auditable: true
                                                 log_management:
-                                                    maximum: 1e+07
+                                                    maximum: 10000000
                                                     minimum: 10000
                                                     nullable: true
                                                     type: integer
@@ -92023,7 +92021,7 @@ paths:
                                     type: boolean
                                     x-auditable: true
                                 log_management:
-                                    maximum: 1e+07
+                                    maximum: 10000000
                                     minimum: 10000
                                     nullable: true
                                     type: integer
@@ -92173,7 +92171,7 @@ paths:
                                                 type: boolean
                                                 x-auditable: true
                                             log_management:
-                                                maximum: 1e+07
+                                                maximum: 10000000
                                                 minimum: 10000
                                                 nullable: true
                                                 type: integer
@@ -99706,7 +99704,7 @@ paths:
                                                 type: boolean
                                                 x-auditable: true
                                             log_management:
-                                                maximum: 1e+07
+                                                maximum: 10000000
                                                 minimum: 10000
                                                 nullable: true
                                                 type: integer
@@ -99975,7 +99973,7 @@ paths:
                                                 type: boolean
                                                 x-auditable: true
                                             log_management:
-                                                maximum: 1e+07
+                                                maximum: 10000000
                                                 minimum: 10000
                                                 nullable: true
                                                 type: integer
@@ -100224,7 +100222,7 @@ paths:
                                     type: boolean
                                     x-auditable: true
                                 log_management:
-                                    maximum: 1e+07
+                                    maximum: 10000000
                                     minimum: 10000
                                     nullable: true
                                     type: integer
@@ -100414,7 +100412,7 @@ paths:
                                                 type: boolean
                                                 x-auditable: true
                                             log_management:
-                                                maximum: 1e+07
+                                                maximum: 10000000
                                                 minimum: 10000
                                                 nullable: true
                                                 type: integer
@@ -194462,7 +194460,7 @@ paths:
                                                 max_bytes:
                                                     default: 100000000
                                                     description: Specifies rough maximum size of files.
-                                                    maximum: 1e+08
+                                                    maximum: 100000000
                                                     minimum: 1000
                                                     type: integer
                                                 max_duration_s:
@@ -194474,7 +194472,7 @@ paths:
                                                 max_rows:
                                                     default: 10000000
                                                     description: Specifies rough maximum number of rows per file.
-                                                    maximum: 1e+07
+                                                    maximum: 10000000
                                                     minimum: 100
                                                     type: integer
                                             type: object
@@ -194788,7 +194786,7 @@ paths:
                                                 max_bytes:
                                                     default: 100000000
                                                     description: Specifies rough maximum size of files.
-                                                    maximum: 1e+08
+                                                    maximum: 100000000
                                                     minimum: 1000
                                                     type: integer
                                                 max_duration_s:
@@ -194800,7 +194798,7 @@ paths:
                                                 max_rows:
                                                     default: 10000000
                                                     description: Specifies rough maximum number of rows per file.
-                                                    maximum: 1e+07
+                                                    maximum: 10000000
                                                     minimum: 100
                                                     type: integer
                                             type: object
