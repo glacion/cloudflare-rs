@@ -29364,7 +29364,6 @@ components:
                             - GLOBAL
                             - AU
                             - DE
-                            - IN
                             - US
                         type: string
                     type: array
@@ -32304,7 +32303,6 @@ components:
                     - ME
                     - NAF
                     - SAF
-                    - IN
                     - SEAS
                     - NEAS
                     - ALL_REGIONS
@@ -59270,7 +59268,6 @@ components:
                     - ME
                     - NAF
                     - SAF
-                    - IN
                     - SEAS
                     - NEAS
                     - ALL_REGIONS
@@ -62630,13 +62627,7 @@ components:
                     type: string
                     x-auditable: true
                 operator:
-                    description: Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    description: "Operator. Allowed values: <, <=, >, >=, ==."
                     example: '>'
                     type: string
                     x-auditable: true
@@ -62670,13 +62661,7 @@ components:
                     type: string
                     x-auditable: true
                 versionOperator:
-                    description: Version Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    description: "Version Operator. Allowed values: <, <=, >, >=, ==."
                     example: '>'
                     type: string
                     x-auditable: true
@@ -62739,13 +62724,7 @@ components:
                     example: bc7cbfbb-600a-42e4-8a23-45b5e85f804f
                     type: string
                 operator:
-                    description: Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    description: "Operator. Allowed values: <, <=, >, >=, ==."
                     example: '>'
                     type: string
                 score:
@@ -63746,13 +63725,7 @@ components:
                     type: string
                     x-auditable: true
                 countOperator:
-                    description: Count Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    description: "Count Operator. Allowed values: <, <=, >, >=, ==."
                     example: '>'
                     type: string
                     x-auditable: true
@@ -63853,12 +63826,6 @@ components:
                     x-auditable: true
                 operator:
                     description: Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
                     example: 13.3.0
                     type: string
                     x-auditable: true
@@ -64431,13 +64398,7 @@ components:
                         - db_corruption
                     type: string
                 operator:
-                    description: Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    description: "Operator. Allowed values: <, <=, >, >=, ==."
                     example: '>'
                     type: string
             required:
@@ -64564,13 +64525,7 @@ components:
                     type: string
                     x-auditable: true
                 operator:
-                    description: Operator to evaluate risk_level or eid_last_seen.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    description: "Operator to evaluate risk_level or eid_last_seen. Allowed values: <, <=, >, >=, ==."
                     example: '>'
                     type: string
                     x-auditable: true
@@ -64585,13 +64540,7 @@ components:
                     type: string
                     x-auditable: true
                 scoreOperator:
-                    description: Score Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    description: "Score Operator. Allowed values: <, <=, >, >=, ==."
                     example: '>'
                     type: string
                     x-auditable: true
@@ -72141,18 +72090,9 @@ components:
                                             - gte
                                             - lt
                                             - lte
-                                            - =
-                                            - '!='
-                                            - '>'
-                                            - '>='
-                                            - <
-                                            - <=
-                                            - INCLUDES
                                             - DOES_NOT_INCLUDE
                                             - MATCH_REGEX
-                                            - EXISTS
                                             - DOES_NOT_EXIST
-                                            - IN
                                             - NOT_IN
                                             - STARTS_WITH
                                         type: string
@@ -82582,65 +82522,8 @@ components:
                 - "off"
             type: string
         zones_setting_value:
-            oneOf:
-                - $ref: '#/components/schemas/zones_0rtt_value'
-                - $ref: '#/components/schemas/zones_advanced_ddos_value'
-                - $ref: '#/components/schemas/zones_cache-rules_aegis_value'
-                - $ref: '#/components/schemas/zones_always_online_value'
-                - $ref: '#/components/schemas/zones_always_use_https_value'
-                - $ref: '#/components/schemas/zones_automatic_https_rewrites_value'
-                - $ref: '#/components/schemas/zones_brotli_value'
-                - $ref: '#/components/schemas/zones_browser_cache_ttl_value'
-                - $ref: '#/components/schemas/zones_browser_check_value'
-                - $ref: '#/components/schemas/zones_cache_level_value'
-                - $ref: '#/components/schemas/zones_challenge_ttl_value'
-                - $ref: '#/components/schemas/zones_china_network_enabled_value'
-                - $ref: '#/components/schemas/zones_content_converter_value'
-                - $ref: '#/components/schemas/zones_ciphers_value'
-                - $ref: '#/components/schemas/zones_cname_flattening_value'
-                - $ref: '#/components/schemas/zones_development_mode_value'
-                - $ref: '#/components/schemas/zones_early_hints_value'
-                - $ref: '#/components/schemas/zones_edge_cache_ttl_value'
-                - $ref: '#/components/schemas/zones_email_obfuscation_value'
-                - $ref: '#/components/schemas/zones_h2_prioritization_value'
-                - $ref: '#/components/schemas/zones_hotlink_protection_value'
-                - $ref: '#/components/schemas/zones_http2_value'
-                - $ref: '#/components/schemas/zones_http3_value'
-                - $ref: '#/components/schemas/zones_image_resizing_value'
-                - $ref: '#/components/schemas/zones_ip_geolocation_value'
-                - $ref: '#/components/schemas/zones_ipv6_value'
-                - $ref: '#/components/schemas/zones_max_upload_value'
-                - $ref: '#/components/schemas/zones_min_tls_version_value'
-                - $ref: '#/components/schemas/zones_mirage_value'
-                - $ref: '#/components/schemas/zones_nel_value'
-                - $ref: '#/components/schemas/zones_opportunistic_encryption_value'
-                - $ref: '#/components/schemas/zones_opportunistic_onion_value'
-                - $ref: '#/components/schemas/zones_orange_to_orange_value'
-                - $ref: '#/components/schemas/zones_origin_error_page_pass_thru_value'
-                - $ref: '#/components/schemas/zones_cache-rules_origin_h2_max_streams_value'
-                - $ref: '#/components/schemas/zones_cache-rules_origin_max_http_version_value'
-                - $ref: '#/components/schemas/zones_polish_value'
-                - $ref: '#/components/schemas/zones_prefetch_preload_value'
-                - $ref: '#/components/schemas/zones_privacy_pass_value'
-                - $ref: '#/components/schemas/zones_proxy_read_timeout_value'
-                - $ref: '#/components/schemas/zones_pseudo_ipv4_value'
-                - $ref: '#/components/schemas/zones_replace_insecure_js_value'
-                - $ref: '#/components/schemas/zones_response_buffering_value'
-                - $ref: '#/components/schemas/zones_rocket_loader_value'
-                - $ref: '#/components/schemas/zones_automatic_platform_optimization'
-                - $ref: '#/components/schemas/zones_security_header_value'
-                - $ref: '#/components/schemas/zones_security_level_value'
-                - $ref: '#/components/schemas/zones_server_side_exclude_value'
-                - $ref: '#/components/schemas/zones_sha1_support_value'
-                - $ref: '#/components/schemas/zones_sort_query_string_for_cache_value'
-                - $ref: '#/components/schemas/zones_ssl_value'
-                - $ref: '#/components/schemas/zones_tls_1_2_only_value'
-                - $ref: '#/components/schemas/zones_tls_1_3_value'
-                - $ref: '#/components/schemas/zones_tls_client_auth_value'
-                - $ref: '#/components/schemas/zones_true_client_ip_header_value'
-                - $ref: '#/components/schemas/zones_waf_value'
-                - $ref: '#/components/schemas/zones_webp_value'
-                - $ref: '#/components/schemas/zones_websockets_value'
+            description: Value of the zone setting.
+            type: string
         zones_setting_writable:
             enum:
                 - true
@@ -83557,14 +83440,24 @@ components:
                                 - $ref: '#/components/schemas/zones_websockets'
                         type: array
         zones_zone_settings_single_request:
+            description: Request payload for updating exactly one zone setting field.
             oneOf:
-                - properties:
+                - additionalProperties: false
+                  required:
+                    - enabled
+                  properties:
                     enabled:
-                        $ref: '#/components/schemas/zones_ssl_recommender_enabled'
+                        default: false
+                        description: ssl-recommender enrollment setting.
+                        type: boolean
                   type: object
-                - properties:
+                - additionalProperties: false
+                  required:
+                    - value
+                  properties:
                     value:
-                        $ref: '#/components/schemas/zones_setting_value'
+                        description: Value of the zone setting.
+                        type: string
                   type: object
     securitySchemes:
         api_email:
@@ -171606,7 +171499,6 @@ paths:
                                                             - GLOBAL
                                                             - AU
                                                             - DE
-                                                            - IN
                                                             - US
                                                         type: string
                                                     type: array
@@ -171714,7 +171606,6 @@ paths:
                                             - GLOBAL
                                             - AU
                                             - DE
-                                            - IN
                                             - US
                                         type: string
                                     type: array
@@ -171872,7 +171763,6 @@ paths:
                                                             - GLOBAL
                                                             - AU
                                                             - DE
-                                                            - IN
                                                             - US
                                                         type: string
                                                     type: array
@@ -212986,7 +212876,6 @@ paths:
                                         - HN
                                         - HU
                                         - IS
-                                        - IN
                                         - ID
                                         - IR
                                         - IQ
@@ -217515,7 +217404,6 @@ paths:
                                         - HN
                                         - HU
                                         - IS
-                                        - IN
                                         - ID
                                         - IR
                                         - IQ
@@ -222711,18 +222599,9 @@ paths:
                                                     - gte
                                                     - lt
                                                     - lte
-                                                    - =
-                                                    - '!='
-                                                    - '>'
-                                                    - '>='
-                                                    - <
-                                                    - <=
-                                                    - INCLUDES
                                                     - DOES_NOT_INCLUDE
                                                     - MATCH_REGEX
-                                                    - EXISTS
                                                     - DOES_NOT_EXIST
-                                                    - IN
                                                     - NOT_IN
                                                     - STARTS_WITH
                                                 type: string
@@ -223048,18 +222927,9 @@ paths:
                                                             - gte
                                                             - lt
                                                             - lte
-                                                            - =
-                                                            - '!='
-                                                            - '>'
-                                                            - '>='
-                                                            - <
-                                                            - <=
-                                                            - INCLUDES
                                                             - DOES_NOT_INCLUDE
                                                             - MATCH_REGEX
-                                                            - EXISTS
                                                             - DOES_NOT_EXIST
-                                                            - IN
                                                             - NOT_IN
                                                             - STARTS_WITH
                                                         type: string
@@ -223395,18 +223265,9 @@ paths:
                                                     - gte
                                                     - lt
                                                     - lte
-                                                    - =
-                                                    - '!='
-                                                    - '>'
-                                                    - '>='
-                                                    - <
-                                                    - <=
-                                                    - INCLUDES
                                                     - DOES_NOT_INCLUDE
                                                     - MATCH_REGEX
-                                                    - EXISTS
                                                     - DOES_NOT_EXIST
-                                                    - IN
                                                     - NOT_IN
                                                     - STARTS_WITH
                                                 type: string
