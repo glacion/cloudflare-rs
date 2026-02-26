@@ -15598,7 +15598,7 @@ components:
             example: true
             type: boolean
             x-auditable: true
-        bill-subs-api_component-value:
+        bill-subs-api_component-value_alt:
             properties:
                 default:
                     $ref: '#/components/schemas/bill-subs-api_default'
@@ -15813,7 +15813,7 @@ components:
             readOnly: true
             type: string
             x-auditable: true
-        bill-subs-api_rate_plan:
+        bill-subs-api_rate_plan_alt:
             description: The rate plan applied to the subscription.
             properties:
                 currency:
@@ -15882,7 +15882,7 @@ components:
         bill-subs-api_schemas-component_values:
             description: Array of available components values for the plan.
             items:
-                $ref: '#/components/schemas/bill-subs-api_component-value'
+                $ref: '#/components/schemas/bill-subs-api_component-value_alt'
             type: array
         bill-subs-api_schemas-frequency:
             description: The frequency at which you will be billed for this plan.
@@ -15964,7 +15964,7 @@ components:
                 price:
                     $ref: '#/components/schemas/bill-subs-api_price'
                 rate_plan:
-                    $ref: '#/components/schemas/bill-subs-api_rate_plan'
+                    $ref: '#/components/schemas/bill-subs-api_rate_plan_alt'
                 state:
                     $ref: '#/components/schemas/bill-subs-api_state'
                 zone:
@@ -25657,7 +25657,7 @@ components:
             allOf:
                 - $ref: '#/components/schemas/dns-firewall_dns-firewall-reverse-dns'
             type: object
-        dns-firewall_dns-firewall-reverse-dns-response:
+        dns-firewall_dns-firewall-reverse-dns-response_alt:
             allOf:
                 - $ref: '#/components/schemas/dns-firewall_dns-firewall-reverse-dns'
             required:
@@ -25699,7 +25699,7 @@ components:
                 - $ref: '#/components/schemas/dns-firewall_api-response-single'
                 - properties:
                     result:
-                        $ref: '#/components/schemas/dns-firewall_dns-firewall-reverse-dns-response'
+                        $ref: '#/components/schemas/dns-firewall_dns-firewall-reverse-dns-response_alt'
                   type: object
             type: object
         dns-firewall_dns_firewall_single_response:
@@ -37870,7 +37870,7 @@ components:
                 failure_reason:
                     $ref: '#/components/schemas/load-balancing_origin-failure-reason'
                 healthy:
-                    $ref: '#/components/schemas/load-balancing_origin-healthy'
+                    $ref: '#/components/schemas/load-balancing_origin-healthy_alt'
                 ip:
                     $ref: '#/components/schemas/load-balancing_origin-ip'
                 name:
@@ -37912,7 +37912,7 @@ components:
                             x-auditable: true
                     type: object
             type: object
-        load-balancing_origin-healthy:
+        load-balancing_origin-healthy_alt:
             description: Whether the origin is reported as healthy.
             example: true
             type: boolean
@@ -60980,7 +60980,7 @@ components:
                 thumbnailTimestampPct:
                     $ref: '#/components/schemas/stream_thumbnailTimestampPct'
                 watermark:
-                    $ref: '#/components/schemas/stream_watermarkAtUpload'
+                    $ref: '#/components/schemas/stream_watermarkAtUpload_alt'
         stream_clipping_created:
             description: The date and time the clip was created.
             example: "2014-01-02T02:20:00Z"
@@ -61528,12 +61528,6 @@ components:
             nullable: true
             type: string
             x-auditable: true
-        stream_liveInput:
-            description: The live input ID used to upload a video with Stream Live.
-            example: fc0a8dc887b16759bfd9ad922230a014
-            maxLength: 32
-            type: string
-            x-auditable: true
         stream_maxDurationSeconds:
             description: The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.
             maximum: 36000
@@ -62062,7 +62056,7 @@ components:
                 thumbnailTimestampPct:
                     $ref: '#/components/schemas/stream_thumbnailTimestampPct'
                 watermark:
-                    $ref: '#/components/schemas/stream_watermarkAtUpload'
+                    $ref: '#/components/schemas/stream_watermarkAtUpload_alt'
             required:
                 - clippedFromVideoUID
                 - startTimeSeconds
@@ -62081,7 +62075,7 @@ components:
                 input:
                     $ref: '#/components/schemas/stream_input'
                 liveInput:
-                    $ref: '#/components/schemas/stream_liveInput'
+                    $ref: '#/components/schemas/stream_live_input'
                 maxDurationSeconds:
                     $ref: '#/components/schemas/stream_maxDurationSeconds'
                 meta:
@@ -62179,7 +62173,7 @@ components:
             example: 29472
             type: number
             x-auditable: true
-        stream_watermarkAtUpload:
+        stream_watermarkAtUpload_alt:
             properties:
                 uid:
                     description: The unique identifier for the watermark profile.
