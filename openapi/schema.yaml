@@ -83249,7 +83249,11 @@ components:
                                 - $ref: '#/components/schemas/zones_websockets'
                         type: array
         zones_zone_settings_single_request_schema:
+            additionalProperties: false
             type: object
+            required:
+                - enabled
+                - value
             properties:
                 enabled:
                     type: boolean
