@@ -83248,7 +83248,7 @@ components:
                                 - $ref: '#/components/schemas/zones_webp'
                                 - $ref: '#/components/schemas/zones_websockets'
                         type: array
-        zones_zone_settings_single_request:
+        zones_zone_settings_single_request_schema:
             type: object
             properties:
                 enabled:
@@ -348120,7 +348120,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/zones_zone_settings_single_request'
+                                    $ref: '#/components/schemas/zones_zone_settings_single_request_schema'
                 required: true
             responses:
                 4XX:
