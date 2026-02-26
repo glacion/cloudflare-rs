@@ -83249,8 +83249,12 @@ components:
                                 - $ref: '#/components/schemas/zones_websockets'
                         type: array
         zones_zone_settings_single_request:
-            additionalProperties: true
             type: object
+            properties:
+                enabled:
+                    type: boolean
+                value:
+                    type: string
     securitySchemes:
         api_email:
             in: header
