@@ -83440,25 +83440,16 @@ components:
                                 - $ref: '#/components/schemas/zones_websockets'
                         type: array
         zones_zone_settings_single_request:
-            description: Request payload for updating exactly one zone setting field.
-            oneOf:
-                - additionalProperties: false
-                  required:
-                    - enabled
-                  properties:
-                    enabled:
-                        default: false
-                        description: ssl-recommender enrollment setting.
-                        type: boolean
-                  type: object
-                - additionalProperties: false
-                  required:
-                    - value
-                  properties:
-                    value:
-                        description: Value of the zone setting.
-                        type: string
-                  type: object
+            additionalProperties: false
+            properties:
+                enabled:
+                    default: false
+                    description: ssl-recommender enrollment setting.
+                    type: boolean
+                value:
+                    description: Value of the zone setting.
+                    type: string
+            type: object
     securitySchemes:
         api_email:
             in: header
