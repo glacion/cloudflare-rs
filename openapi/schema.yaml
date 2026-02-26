@@ -83440,14 +83440,6 @@ components:
                                 - $ref: '#/components/schemas/zones_websockets'
                         type: array
         zones_zone_settings_single_request:
-            additionalProperties: false
-            properties:
-                enabled:
-                    description: ssl-recommender enrollment setting.
-                    type: boolean
-                value:
-                    description: Value of the zone setting.
-                    type: string
             type: object
     securitySchemes:
         api_email:
