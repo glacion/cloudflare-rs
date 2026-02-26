@@ -62631,12 +62631,7 @@ components:
                     x-auditable: true
                 operator:
                     description: Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    pattern: ^(<|<=|>|>=|==)$
                     example: '>'
                     type: string
                     x-auditable: true
@@ -62671,12 +62666,7 @@ components:
                     x-auditable: true
                 versionOperator:
                     description: Version Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    pattern: ^(<|<=|>|>=|==)$
                     example: '>'
                     type: string
                     x-auditable: true
@@ -62740,12 +62730,7 @@ components:
                     type: string
                 operator:
                     description: Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    pattern: ^(<|<=|>|>=|==)$
                     example: '>'
                     type: string
                 score:
@@ -63747,12 +63732,7 @@ components:
                     x-auditable: true
                 countOperator:
                     description: Count Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    pattern: ^(<|<=|>|>=|==)$
                     example: '>'
                     type: string
                     x-auditable: true
@@ -63853,12 +63833,7 @@ components:
                     x-auditable: true
                 operator:
                     description: Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    pattern: ^(<|<=|>|>=|==)$
                     example: 13.3.0
                     type: string
                     x-auditable: true
@@ -64432,12 +64407,7 @@ components:
                     type: string
                 operator:
                     description: Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    pattern: ^(<|<=|>|>=|==)$
                     example: '>'
                     type: string
             required:
@@ -64565,12 +64535,7 @@ components:
                     x-auditable: true
                 operator:
                     description: Operator to evaluate risk_level or eid_last_seen.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    pattern: ^(<|<=|>|>=|==)$
                     example: '>'
                     type: string
                     x-auditable: true
@@ -64586,12 +64551,7 @@ components:
                     x-auditable: true
                 scoreOperator:
                     description: Score Operator.
-                    enum:
-                        - <
-                        - <=
-                        - '>'
-                        - '>='
-                        - ==
+                    pattern: ^(<|<=|>|>=|==)$
                     example: '>'
                     type: string
                     x-auditable: true
