@@ -83435,7 +83435,15 @@ components:
                                 - $ref: '#/components/schemas/zones_websockets'
                         type: array
         zones_zone_settings_single_request:
-            type: object
+            oneOf:
+                - properties:
+                    enabled:
+                        $ref: '#/components/schemas/zones_ssl_recommender_enabled'
+                  type: object
+                - properties:
+                    value:
+                        $ref: '#/components/schemas/zones_setting_value'
+                  type: object
     securitySchemes:
         api_email:
             in: header
