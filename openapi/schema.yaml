@@ -62631,7 +62631,12 @@ components:
                     x-auditable: true
                 operator:
                     description: Operator.
-                    pattern: ^(<|<=|>|>=|==)$
+                    enum:
+                        - <
+                        - <=
+                        - '>'
+                        - '>='
+                        - ==
                     example: '>'
                     type: string
                     x-auditable: true
@@ -62666,7 +62671,12 @@ components:
                     x-auditable: true
                 versionOperator:
                     description: Version Operator.
-                    pattern: ^(<|<=|>|>=|==)$
+                    enum:
+                        - <
+                        - <=
+                        - '>'
+                        - '>='
+                        - ==
                     example: '>'
                     type: string
                     x-auditable: true
@@ -62730,7 +62740,12 @@ components:
                     type: string
                 operator:
                     description: Operator.
-                    pattern: ^(<|<=|>|>=|==)$
+                    enum:
+                        - <
+                        - <=
+                        - '>'
+                        - '>='
+                        - ==
                     example: '>'
                     type: string
                 score:
@@ -63732,7 +63747,12 @@ components:
                     x-auditable: true
                 countOperator:
                     description: Count Operator.
-                    pattern: ^(<|<=|>|>=|==)$
+                    enum:
+                        - <
+                        - <=
+                        - '>'
+                        - '>='
+                        - ==
                     example: '>'
                     type: string
                     x-auditable: true
@@ -63833,7 +63853,12 @@ components:
                     x-auditable: true
                 operator:
                     description: Operator.
-                    pattern: ^(<|<=|>|>=|==)$
+                    enum:
+                        - <
+                        - <=
+                        - '>'
+                        - '>='
+                        - ==
                     example: 13.3.0
                     type: string
                     x-auditable: true
@@ -64407,7 +64432,12 @@ components:
                     type: string
                 operator:
                     description: Operator.
-                    pattern: ^(<|<=|>|>=|==)$
+                    enum:
+                        - <
+                        - <=
+                        - '>'
+                        - '>='
+                        - ==
                     example: '>'
                     type: string
             required:
@@ -64535,7 +64565,12 @@ components:
                     x-auditable: true
                 operator:
                     description: Operator to evaluate risk_level or eid_last_seen.
-                    pattern: ^(<|<=|>|>=|==)$
+                    enum:
+                        - <
+                        - <=
+                        - '>'
+                        - '>='
+                        - ==
                     example: '>'
                     type: string
                     x-auditable: true
@@ -64551,7 +64586,12 @@ components:
                     x-auditable: true
                 scoreOperator:
                     description: Score Operator.
-                    pattern: ^(<|<=|>|>=|==)$
+                    enum:
+                        - <
+                        - <=
+                        - '>'
+                        - '>='
+                        - ==
                     example: '>'
                     type: string
                     x-auditable: true
@@ -72041,7 +72081,27 @@ components:
                                             - boolean
                                         type: string
                                     operator:
-                                        pattern: (?i)^(uniq|count|count_distinct|max|min|sum|avg|median|p001|p01|p05|p10|p25|p75|p90|p95|p99|p999|stddev|variance)$
+                                        enum:
+                                            - uniq
+                                            - count
+                                            - count_distinct
+                                            - max
+                                            - min
+                                            - sum
+                                            - avg
+                                            - median
+                                            - p001
+                                            - p01
+                                            - p05
+                                            - p10
+                                            - p25
+                                            - p75
+                                            - p90
+                                            - p95
+                                            - p99
+                                            - p999
+                                            - stddev
+                                            - variance
                                         type: string
                                 required:
                                     - operator
@@ -72058,8 +72118,6 @@ components:
                             enum:
                                 - and
                                 - or
-                                - AND
-                                - OR
                             type: string
                         filters:
                             description: Configure the Filters to apply to the query.
@@ -222930,7 +222988,27 @@ paths:
                                                             - boolean
                                                         type: string
                                                     operator:
-                                                        pattern: (?i)^(uniq|count|count_distinct|max|min|sum|avg|median|p001|p01|p05|p10|p25|p75|p90|p95|p99|p999|stddev|variance)$
+                                                        enum:
+                                                            - uniq
+                                                            - count
+                                                            - count_distinct
+                                                            - max
+                                                            - min
+                                                            - sum
+                                                            - avg
+                                                            - median
+                                                            - p001
+                                                            - p01
+                                                            - p05
+                                                            - p10
+                                                            - p25
+                                                            - p75
+                                                            - p90
+                                                            - p95
+                                                            - p99
+                                                            - p999
+                                                            - stddev
+                                                            - variance
                                                         type: string
                                                 required:
                                                     - operator
@@ -222947,8 +223025,6 @@ paths:
                                             enum:
                                                 - and
                                                 - or
-                                                - AND
-                                                - OR
                                             type: string
                                         filters:
                                             description: Configure the Filters to apply to the query.
