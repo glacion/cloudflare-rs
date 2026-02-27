@@ -750,11 +750,7 @@ components:
       in: query
       name: parent.id
       schema:
-        anyOf:
-        - "$ref": "#/components/schemas/organizations-api_OrganizationID"
-        - enum:
-          - 'null'
-          type: string
+        type: string
       required: true
     organizations-api_PageTokenParamsPageSize:
       description: The amount of items to return. Defaults to 10.
@@ -153824,7 +153820,7 @@ paths:
       - in: query
         name: start_end_params
         schema:
-          "$ref": "#/components/schemas/intel_start_end_params"
+          type: string
         required: true
       - in: query
         name: ipv4
