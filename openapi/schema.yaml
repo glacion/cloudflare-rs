@@ -98447,6 +98447,8 @@ paths:
       responses:
         '101':
           description: Returns a websocket connection
+        '200':
+          description: Returns a websocket connection
       security:
       - api_token: []
       - api_email: []
@@ -98475,6 +98477,8 @@ paths:
           x-auditable: true
       responses:
         '101':
+          description: Returns a websocket connection
+        '200':
           description: Returns a websocket connection
       security:
       - api_token: []
@@ -98600,6 +98604,8 @@ paths:
       responses:
         '101':
           description: Returns a websocket connection
+        '200':
+          description: Returns a websocket connection
       security:
       - api_token: []
       - api_email: []
@@ -98629,6 +98635,8 @@ paths:
       responses:
         '101':
           description: Returns a websocket connection
+        '200':
+          description: Returns a websocket connection
       security:
       - api_token: []
       - api_email: []
@@ -98657,6 +98665,8 @@ paths:
           x-auditable: true
       responses:
         '101':
+          description: Returns a websocket connection
+        '200':
           description: Returns a websocket connection
       security:
       - api_token: []
@@ -98810,6 +98820,8 @@ paths:
       responses:
         '101':
           description: Returns a websocket connection
+        '200':
+          description: Returns a websocket connection
       security:
       - api_token: []
       - api_email: []
@@ -98931,6 +98943,8 @@ paths:
           x-auditable: true
       responses:
         '101':
+          description: Returns a websocket connection
+        '200':
           description: Returns a websocket connection
       security:
       - api_token: []
@@ -99054,6 +99068,8 @@ paths:
           x-auditable: true
       responses:
         '101':
+          description: Returns a websocket connection
+        '200':
           description: Returns a websocket connection
       security:
       - api_token: []
@@ -99308,6 +99324,8 @@ paths:
           x-auditable: true
       responses:
         '101':
+          description: Returns a websocket connection
+        '200':
           description: Returns a websocket connection
       security:
       - api_token: []
@@ -111475,6 +111493,8 @@ paths:
       responses:
         '101':
           description: Returns a websocket connection
+        '200':
+          description: Returns a websocket connection
       security:
       - api_token: []
       - api_email: []
@@ -111503,6 +111523,8 @@ paths:
           x-auditable: true
       responses:
         '101':
+          description: Returns a websocket connection
+        '200':
           description: Returns a websocket connection
       security:
       - api_token: []
@@ -114727,6 +114749,8 @@ paths:
       responses:
         '101':
           description: Returns a websocket connection
+        '200':
+          description: Returns a websocket connection
       security:
       - api_token: []
       - api_email: []
@@ -114755,6 +114779,8 @@ paths:
           x-auditable: true
       responses:
         '101':
+          description: Returns a websocket connection
+        '200':
           description: Returns a websocket connection
       security:
       - api_token: []
