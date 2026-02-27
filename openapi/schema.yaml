@@ -222775,7 +222775,7 @@ paths:
           "$ref": "#/components/schemas/vectorize_index-name"
       requestBody:
         content:
-          application/x-ndjson:
+          application/json:
             schema:
               description: ndjson file containing vectors to insert.
               example: "@/path/to/vectors.ndjson"
@@ -222908,7 +222908,7 @@ paths:
           "$ref": "#/components/schemas/vectorize_index-name"
       requestBody:
         content:
-          application/x-ndjson:
+          application/json:
             schema:
               description: ndjson file containing vectors to upsert.
               example: "@/path/to/vectors.ndjson"
@@ -223354,7 +223354,7 @@ paths:
           type: string
       requestBody:
         content:
-          application/x-ndjson:
+          application/json:
             schema:
               description: ndjson file containing vectors to insert.
               example: "@/path/to/vectors.ndjson"
@@ -223713,7 +223713,7 @@ paths:
           type: string
       requestBody:
         content:
-          application/x-ndjson:
+          application/json:
             schema:
               description: ndjson file containing vectors to upsert.
               example: "@/path/to/vectors.ndjson"
