@@ -1989,30 +1989,12 @@ components:
       required: true
     workers_namespace_upload:
       content:
-        application/javascript:
-          schema:
-            description: Raw javascript content comprising a Worker. Must be in service
-              worker syntax.
-            example: addEventListener('fetch', (event) => event.respondWith(new Response('OK')))
-            type: string
         application/json:
           schema:
             "$ref": "#/components/schemas/workers_multipart-script"
-        text/javascript:
-          schema:
-            description: Raw javascript content comprising a Worker. Must be in service
-              worker syntax.
-            example: addEventListener('fetch', (event) => event.respondWith(new Response('OK')))
-            type: string
       required: true
     workers_script_upload:
       content:
-        application/javascript:
-          schema:
-            description: Raw javascript content comprising a Worker. Must be in service
-              worker syntax.
-            example: addEventListener('fetch', (event) => event.respondWith(new Response('OK')))
-            type: string
         application/json:
           schema:
             allOf:
@@ -2036,12 +2018,6 @@ components:
                       type: object
                   type: object
               type: object
-        text/javascript:
-          schema:
-            description: Raw javascript content comprising a Worker. Must be in service
-              worker syntax.
-            example: addEventListener('fetch', (event) => event.respondWith(new Response('OK')))
-            type: string
       required: true
     workers_version-post:
       content:
@@ -17275,7 +17251,6 @@ components:
           example: |
             name = "my-worker"
             main = "src/index.js"
-          type: string
         filename:
           example: wrangler.toml
           type: string
@@ -26426,10 +26401,6 @@ components:
       - properties:
           content:
             description: A valid IPv6 address.
-            example: 2400:cb00:2049::1
-            format: ipv6
-            type: string
-            x-auditable: true
           type:
             description: Record type.
             enum:
@@ -26446,10 +26417,6 @@ components:
       - properties:
           content:
             description: A valid IPv4 address.
-            example: 198.51.100.4
-            format: ipv4
-            type: string
-            x-auditable: true
           type:
             description: Record type.
             enum:
@@ -26466,9 +26433,6 @@ components:
       - properties:
           content:
             description: Formatted CAA content. See 'data' to set CAA properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a CAA record.
             properties:
@@ -26507,9 +26471,6 @@ components:
       - properties:
           content:
             description: Formatted CERT content. See 'data' to set CERT properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a CERT record.
             properties:
@@ -26555,8 +26516,6 @@ components:
       - properties:
           content:
             description: A valid hostname. Must not match the record's name.
-            type: string
-            x-auditable: true
           settings:
             properties:
               flatten_cname:
@@ -26584,9 +26543,6 @@ components:
       - properties:
           content:
             description: Formatted DNSKEY content. See 'data' to set DNSKEY properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a DNSKEY record.
             properties:
@@ -26632,9 +26588,6 @@ components:
       - properties:
           content:
             description: Formatted DS content. See 'data' to set DS properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a DS record.
             properties:
@@ -26680,9 +26633,6 @@ components:
       - properties:
           content:
             description: Formatted HTTPS content. See 'data' to set HTTPS properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a HTTPS record.
             properties:
@@ -26720,10 +26670,6 @@ components:
       - properties:
           content:
             description: Formatted LOC content. See 'data' to set LOC properties.
-            example: IN LOC 37 46 46 N 122 23 35 W 0m 100m 0m 0m
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a LOC record.
             properties:
@@ -26830,10 +26776,6 @@ components:
       - properties:
           content:
             description: A valid mail server hostname.
-            example: mx.example.com
-            format: hostname
-            type: string
-            x-auditable: true
           priority:
             "$ref": "#/components/schemas/dns-records_priority"
           type:
@@ -26852,9 +26794,6 @@ components:
       - properties:
           content:
             description: Formatted NAPTR content. See 'data' to set NAPTR properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a NAPTR record.
             properties:
@@ -26905,9 +26844,6 @@ components:
       - properties:
           content:
             description: A valid name server host name.
-            example: ns1.example.com
-            type: string
-            x-auditable: true
           type:
             description: Record type.
             enum:
@@ -26925,8 +26861,6 @@ components:
           content:
             description: A single Base64-encoded OpenPGP Transferable Public Key (RFC
               4880 Section 11.1)
-            type: string
-            x-auditable: true
           type:
             description: Record type.
             enum:
@@ -26943,9 +26877,6 @@ components:
       - properties:
           content:
             description: Domain name pointing to the address.
-            example: example.com
-            type: string
-            x-auditable: true
           type:
             description: Record type.
             enum:
@@ -26962,9 +26893,6 @@ components:
       - properties:
           content:
             description: Formatted SMIMEA content. See 'data' to set SMIMEA properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a SMIMEA record.
             properties:
@@ -27011,10 +26939,6 @@ components:
           content:
             description: Priority, weight, port, and SRV target. See 'data' for setting
               the individual component values.
-            example: 10 IN SRV 5 8806 example.com.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a SRV record.
             properties:
@@ -27057,9 +26981,6 @@ components:
       - properties:
           content:
             description: Formatted SSHFP content. See 'data' to set SSHFP properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a SSHFP record.
             properties:
@@ -27098,9 +27019,6 @@ components:
       - properties:
           content:
             description: Formatted SVCB content. See 'data' to set SVCB properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a SVCB record.
             properties:
@@ -27138,9 +27056,6 @@ components:
       - properties:
           content:
             description: Formatted TLSA content. See 'data' to set TLSA properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a TLSA record.
             properties:
@@ -27189,9 +27104,6 @@ components:
               Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split.
 
               Learn more at <https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/>.
-            example: '"v=spf1 include:example.com -all"'
-            type: string
-            x-auditable: true
           type:
             description: Record type.
             enum:
@@ -27208,9 +27120,6 @@ components:
       - properties:
           content:
             description: Formatted URI content. See 'data' to set URI properties.
-            readOnly: true
-            type: string
-            x-auditable: true
           data:
             description: Components of a URI record.
             properties:
@@ -30944,8 +30853,6 @@ components:
       properties:
         content:
           description: DNS record content.
-          example: route1.mx.cloudflare.net
-          type: string
         name:
           description: DNS record name (or @ for the zone apex).
           example: example.com
@@ -56817,14 +56724,6 @@ components:
                 properties:
                   content:
                     description: The content to return.
-                    example: |-
-                      {
-                        "success": false,
-                        "error": "you have been blocked"
-                      }
-                    minLength: 1
-                    title: Content
-                    type: string
                   content_type:
                     description: The type of the content to return.
                     example: application/json
@@ -105932,7 +105831,6 @@ paths:
                     properties:
                       content:
                         nullable: true
-                        type: string
                       role:
                         enum:
                         - system
@@ -106003,7 +105901,6 @@ paths:
                           properties:
                             content:
                               nullable: true
-                              type: string
                             role:
                               enum:
                               - system
@@ -107736,7 +107633,6 @@ paths:
                     properties:
                       content:
                         nullable: true
-                        type: string
                       role:
                         enum:
                         - system
@@ -110212,9 +110108,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -112161,10 +112054,6 @@ paths:
             application/json:
               schema:
                 type: object
-            image/png:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -112391,10 +112280,6 @@ paths:
             application/json:
               schema:
                 type: object
-            audio/mpeg:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -112703,10 +112588,6 @@ paths:
             application/json:
               schema:
                 type: object
-            audio/mpeg:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -112877,10 +112758,6 @@ paths:
             application/json:
               schema:
                 type: object
-            audio/mpeg:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -113781,9 +113658,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -114157,9 +114031,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -114531,9 +114402,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -115167,9 +115035,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -115637,9 +115502,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -115996,9 +115858,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -116372,9 +116231,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -117012,9 +116868,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -117251,10 +117104,6 @@ paths:
             application/json:
               schema:
                 type: object
-            image/jpeg:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -117393,10 +117242,6 @@ paths:
             application/json:
               schema:
                 type: object
-            image/png:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -117768,9 +117613,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -118146,9 +117988,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -118520,9 +118359,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -118898,9 +118734,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -119272,9 +119105,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -119650,9 +119480,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -120024,9 +119851,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -120402,9 +120226,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -120776,9 +120597,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -121154,9 +120972,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -121528,9 +121343,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -121930,9 +121742,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -122378,9 +122187,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -123123,9 +122929,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -123209,7 +123012,6 @@ paths:
                     properties:
                       content:
                         description: The content of the message as a string.
-                        type: string
                       role:
                         description: The role of the message sender must alternate
                           between 'user' and 'assistant'.
@@ -123737,9 +123539,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -124193,9 +123992,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -124567,9 +124363,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -124949,9 +124742,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -126623,9 +126413,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -127197,9 +126984,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -127571,9 +127355,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -127949,9 +127730,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -128325,9 +128103,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -128508,7 +128283,6 @@ paths:
                       properties:
                         content:
                           description: The content of the message as a string.
-                          type: string
                         role:
                           description: The role of the message sender (e.g., 'user',
                             'assistant', 'system', 'tool').
@@ -128687,9 +128461,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -129378,9 +129149,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -129876,9 +129644,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -130017,10 +129782,6 @@ paths:
             application/json:
               schema:
                 type: object
-            image/png:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -130159,10 +129920,6 @@ paths:
             application/json:
               schema:
                 type: object
-            image/png:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -130301,10 +130058,6 @@ paths:
             application/json:
               schema:
                 type: object
-            image/png:
-              schema:
-                format: binary
-                type: string
           description: Object with user data.
         '400':
           content:
@@ -130786,9 +130539,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -131162,9 +130912,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -131536,9 +131283,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -132760,9 +132504,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -133134,9 +132875,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -133512,9 +133250,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -133886,9 +133621,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -134264,9 +133996,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -134638,9 +134367,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -135016,9 +134742,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -135390,9 +135113,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -135768,9 +135488,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -136142,9 +135859,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -136520,9 +136234,6 @@ paths:
             application/json:
               schema:
                 type: object
-            text/event-stream:
-              schema:
-                type: object
           description: Object with user data.
         '400':
           content:
@@ -136894,9 +136605,6 @@ paths:
         '200':
           content:
             application/json:
-              schema:
-                type: object
-            text/event-stream:
               schema:
                 type: object
           description: Object with user data.
@@ -139461,7 +139169,6 @@ paths:
                                 schema:
                                   type: object
                                   additionalProperties: true
-                              type: array
                             file_id:
                               type: string
                             filename:
@@ -140295,7 +140002,6 @@ paths:
                                 schema:
                                   type: object
                                   additionalProperties: true
-                              type: array
                             file_id:
                               type: string
                             filename:
@@ -148256,22 +147962,6 @@ paths:
                 required:
                 - success
                 type: object
-            image/jpg:
-              schema:
-                description: Jpeg binary
-                type: string
-            image/png:
-              schema:
-                description: Png binary
-                type: string
-            image/webp:
-              schema:
-                description: Webp binary
-                type: string
-            text/plain:
-              schema:
-                description: Base64 encoded
-                type: string
           description: Returns the screenshot
         '400':
           content:
@@ -149265,7 +148955,6 @@ paths:
                     properties:
                       content:
                         description: HTML content
-                        type: string
                       screenshot:
                         description: Base64 encoded image
                         type: string
@@ -155388,9 +155077,6 @@ paths:
                       schema:
                         type: object
                         additionalProperties: true
-                    required:
-                    - application/json
-                    type: object
                   description:
                     example: Bad Request.
                     type: string
@@ -155435,9 +155121,6 @@ paths:
                       schema:
                         type: object
                         additionalProperties: true
-                    required:
-                    - application/json
-                    type: object
                   description:
                     example: Bad Request.
                     type: string
@@ -217657,7 +217340,6 @@ paths:
                                           schema:
                                             type: object
                                             additionalProperties: true
-                                        type: array
                                       inherited:
                                         properties:
                                           content:
@@ -217677,7 +217359,6 @@ paths:
                                               schema:
                                                 type: object
                                                 additionalProperties: true
-                                            type: array
                                           from:
                                             example: example.com
                                             type: string
@@ -217889,7 +217570,6 @@ paths:
                                           schema:
                                             type: object
                                             additionalProperties: true
-                                        type: array
                                       risks:
                                         items:
                                           properties:
@@ -218834,10 +218514,6 @@ paths:
                                             schema:
                                               type: object
                                               additionalProperties: true
-                                          required:
-                                          - mimeType
-                                          - size
-                                          type: object
                                         headers:
                                           items:
                                             properties:
@@ -219815,10 +219491,6 @@ paths:
                                     schema:
                                       type: object
                                       additionalProperties: true
-                                  required:
-                                  - mimeType
-                                  - size
-                                  type: object
                                 headers:
                                   items:
                                     properties:
@@ -220898,7 +220570,6 @@ paths:
                                         schema:
                                           type: object
                                           additionalProperties: true
-                                      type: array
                                     inherited:
                                       properties:
                                         content:
@@ -220918,7 +220589,6 @@ paths:
                                             schema:
                                               type: object
                                               additionalProperties: true
-                                          type: array
                                         from:
                                           type: string
                                         risks:
@@ -228085,15 +227755,6 @@ paths:
           description: Download Worker response failure.
         '200':
           content:
-            application/javascript:
-              schema:
-                example: |
-                  export default {
-                    async fetch(request, env, ctx) {
-                      return new Response("Hello, world!");
-                    }
-                  };
-                type: string
             application/json:
               schema:
                 additionalProperties:
