@@ -229903,7 +229903,7 @@ paths:
           type: string
       requestBody:
         content:
-          application/merge-patch+json:
+          application/json:
             schema:
               allOf:
               - "$ref": "#/components/schemas/workers_Worker"
