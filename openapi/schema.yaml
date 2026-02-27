@@ -213135,11 +213135,6 @@ paths:
           "$ref": "#/components/schemas/workers-kv_expiration_ttl"
       requestBody:
         content:
-          application/octet-stream:
-            schema:
-              "$ref": "#/components/schemas/workers-kv_value"
-            x-stainless-only:
-            - http
           application/json:
             schema:
               properties:
