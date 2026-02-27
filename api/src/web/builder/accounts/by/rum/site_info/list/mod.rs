@@ -1,0 +1,122 @@
+use super::types;
+use crate::{
+    ByteStream, ClientHooks, ClientInfo, Error, OperationInfo, RequestBuilderExt,
+    ResponseValue, encode_path,
+};
+
+    ///Builder for [`Client::web_analytics_list_sites`]
+    ///
+    ///[`Client::web_analytics_list_sites`]: crate::Client::web_analytics_list_sites
+    #[derive(Debug, Clone)]
+    pub struct WebAnalyticsListSites<'a> {
+        client: &'a crate::Client,
+        account_id: Result<types::RumIdentifier, String>,
+        order_by: Result<types::RumOrderBy, String>,
+        page: Result<types::RumPage, String>,
+        per_page: Result<types::RumPerPage, String>,
+    }
+    impl<'a> WebAnalyticsListSites<'a> {
+        pub fn new(client: &'a crate::Client) -> Self {
+            Self {
+                client: client,
+                account_id: Err("account_id was not initialized".to_string()),
+                order_by: Err("order_by was not initialized".to_string()),
+                page: Err("page was not initialized".to_string()),
+                per_page: Err("per_page was not initialized".to_string()),
+            }
+        }
+
+        pub fn account_id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::RumIdentifier>,
+        {
+            self.account_id = value
+                .try_into()
+                .map_err(|_| "conversion to `RumIdentifier` for account_id failed".to_string());
+            self
+        }
+
+        pub fn order_by<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::RumOrderBy>,
+        {
+            self.order_by = value
+                .try_into()
+                .map_err(|_| "conversion to `RumOrderBy` for order_by failed".to_string());
+            self
+        }
+
+        pub fn page<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::RumPage>,
+        {
+            self.page = value
+                .try_into()
+                .map_err(|_| "conversion to `RumPage` for page failed".to_string());
+            self
+        }
+
+        pub fn per_page<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::RumPerPage>,
+        {
+            self.per_page = value
+                .try_into()
+                .map_err(|_| "conversion to `RumPerPage` for per_page failed".to_string());
+            self
+        }
+
+        ///Sends a `GET` request to `/accounts/{account_id}/rum/site_info/list`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<::serde_json::Map<::std::string::String, ::serde_json::Value>>,
+            Error<()>,
+        > {
+            let Self {
+                client,
+                account_id,
+                order_by,
+                page,
+                per_page,
+            } = self;
+            let account_id = account_id.map_err(Error::InvalidRequest)?;
+            let order_by = order_by.map_err(Error::InvalidRequest)?;
+            let page = page.map_err(Error::InvalidRequest)?;
+            let per_page = per_page.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/accounts/{}/rum/site_info/list",
+                client.baseurl,
+                encode_path(&account_id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(crate::Client::api_version()),
+            );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("order_by", &order_by))
+                .query(&progenitor_client::QueryParam::new("page", &page))
+                .query(&progenitor_client::QueryParam::new("per_page", &per_page))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "web_analytics_list_sites",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }

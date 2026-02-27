@@ -1,0 +1,192 @@
+use super::types;
+use crate::{
+    ByteStream, ClientHooks, ClientInfo, Error, OperationInfo, RequestBuilderExt,
+    ResponseValue, encode_path,
+};
+
+    ///Builder for [`Client::radar_get_netflows_summary_deprecated`]
+    ///
+    ///[`Client::radar_get_netflows_summary_deprecated`]: crate::Client::radar_get_netflows_summary_deprecated
+    #[derive(Debug, Clone)]
+    pub struct RadarGetNetflowsSummaryDeprecated<'a> {
+        client: &'a crate::Client,
+        asn: Result<::std::vec::Vec<::std::string::String>, String>,
+        continent: Result<::std::vec::Vec<::std::string::String>, String>,
+        date_end: Result<::std::vec::Vec<::chrono::DateTime<::chrono::offset::Utc>>, String>,
+        date_range:
+            Result<::std::vec::Vec<types::RadarGetNetflowsSummaryDeprecatedDateRangeItem>, String>,
+        date_start: Result<::std::vec::Vec<::chrono::DateTime<::chrono::offset::Utc>>, String>,
+        format: Result<types::RadarGetNetflowsSummaryDeprecatedFormat, String>,
+        geo_id: Result<::std::vec::Vec<::std::string::String>, String>,
+        location: Result<::std::vec::Vec<::std::string::String>, String>,
+        name: Result<::std::vec::Vec<::std::string::String>, String>,
+    }
+    impl<'a> RadarGetNetflowsSummaryDeprecated<'a> {
+        pub fn new(client: &'a crate::Client) -> Self {
+            Self {
+                client: client,
+                asn: Err("asn was not initialized".to_string()),
+                continent: Err("continent was not initialized".to_string()),
+                date_end: Err("date_end was not initialized".to_string()),
+                date_range: Err("date_range was not initialized".to_string()),
+                date_start: Err("date_start was not initialized".to_string()),
+                format: Err("format was not initialized".to_string()),
+                geo_id: Err("geo_id was not initialized".to_string()),
+                location: Err("location was not initialized".to_string()),
+                name: Err("name was not initialized".to_string()),
+            }
+        }
+
+        pub fn asn<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+        {
+            self . asn = value . try_into () . map_err (| _ | "conversion to `:: std :: vec :: Vec < :: std :: string :: String >` for asn failed" . to_string ()) ;
+            self
+        }
+
+        pub fn continent<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+        {
+            self . continent = value . try_into () . map_err (| _ | "conversion to `:: std :: vec :: Vec < :: std :: string :: String >` for continent failed" . to_string ()) ;
+            self
+        }
+
+        pub fn date_end<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::vec::Vec<::chrono::DateTime<::chrono::offset::Utc>>>,
+        {
+            self . date_end = value . try_into () . map_err (| _ | "conversion to `:: std :: vec :: Vec < :: chrono :: DateTime < :: chrono :: offset :: Utc > >` for date_end failed" . to_string ()) ;
+            self
+        }
+
+        pub fn date_range<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<
+                ::std::vec::Vec<types::RadarGetNetflowsSummaryDeprecatedDateRangeItem>,
+            >,
+        {
+            self . date_range = value . try_into () . map_err (| _ | "conversion to `:: std :: vec :: Vec < RadarGetNetflowsSummaryDeprecatedDateRangeItem >` for date_range failed" . to_string ()) ;
+            self
+        }
+
+        pub fn date_start<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::vec::Vec<::chrono::DateTime<::chrono::offset::Utc>>>,
+        {
+            self . date_start = value . try_into () . map_err (| _ | "conversion to `:: std :: vec :: Vec < :: chrono :: DateTime < :: chrono :: offset :: Utc > >` for date_start failed" . to_string ()) ;
+            self
+        }
+
+        pub fn format<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::RadarGetNetflowsSummaryDeprecatedFormat>,
+        {
+            self.format = value.try_into().map_err(|_| {
+                "conversion to `RadarGetNetflowsSummaryDeprecatedFormat` for format failed"
+                    .to_string()
+            });
+            self
+        }
+
+        pub fn geo_id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+        {
+            self . geo_id = value . try_into () . map_err (| _ | "conversion to `:: std :: vec :: Vec < :: std :: string :: String >` for geo_id failed" . to_string ()) ;
+            self
+        }
+
+        pub fn location<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+        {
+            self . location = value . try_into () . map_err (| _ | "conversion to `:: std :: vec :: Vec < :: std :: string :: String >` for location failed" . to_string ()) ;
+            self
+        }
+
+        pub fn name<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+        {
+            self . name = value . try_into () . map_err (| _ | "conversion to `:: std :: vec :: Vec < :: std :: string :: String >` for name failed" . to_string ()) ;
+            self
+        }
+
+        ///Sends a `GET` request to `/radar/netflows/summary`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<::serde_json::Map<::std::string::String, ::serde_json::Value>>,
+            Error<()>,
+        > {
+            let Self {
+                client,
+                asn,
+                continent,
+                date_end,
+                date_range,
+                date_start,
+                format,
+                geo_id,
+                location,
+                name,
+            } = self;
+            let asn = asn.map_err(Error::InvalidRequest)?;
+            let continent = continent.map_err(Error::InvalidRequest)?;
+            let date_end = date_end.map_err(Error::InvalidRequest)?;
+            let date_range = date_range.map_err(Error::InvalidRequest)?;
+            let date_start = date_start.map_err(Error::InvalidRequest)?;
+            let format = format.map_err(Error::InvalidRequest)?;
+            let geo_id = geo_id.map_err(Error::InvalidRequest)?;
+            let location = location.map_err(Error::InvalidRequest)?;
+            let name = name.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/radar/netflows/summary", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(crate::Client::api_version()),
+            );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("asn", &asn))
+                .query(&progenitor_client::QueryParam::new("continent", &continent))
+                .query(&progenitor_client::QueryParam::new("dateEnd", &date_end))
+                .query(&progenitor_client::QueryParam::new(
+                    "dateRange",
+                    &date_range,
+                ))
+                .query(&progenitor_client::QueryParam::new(
+                    "dateStart",
+                    &date_start,
+                ))
+                .query(&progenitor_client::QueryParam::new("format", &format))
+                .query(&progenitor_client::QueryParam::new("geoId", &geo_id))
+                .query(&progenitor_client::QueryParam::new("location", &location))
+                .query(&progenitor_client::QueryParam::new("name", &name))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "radar_get_netflows_summary_deprecated",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+
+mod by;
+
+pub use by::*;
